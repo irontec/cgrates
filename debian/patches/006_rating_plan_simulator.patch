@@ -18,7 +18,7 @@ index b2dbf092..4b009003 100644
  }
  
  func (apier *ApierV1) GetCost(attrs AttrGetCost, ec *engine.EventCost) error {
-@@ -39,6 +41,74 @@ func (apier *ApierV1) GetCost(attrs AttrGetCost, ec *engine.EventCost) error {
+@@ -39,6 +41,75 @@ func (apier *ApierV1) GetCost(attrs AttrGetCost, ec *engine.EventCost) error {
  	if err != nil {
  		return err
  	}
@@ -26,7 +26,7 @@ index b2dbf092..4b009003 100644
 +		if len(attrs.Subject) > 0 {
 +			utils.Logger.Warning("Ignoring RatingPlanId as Subject given")
 +		} else {
-+			attrs.Subject = "simulator" // Temporary new account
++			attrs.Subject = "simulator-" + utils.GenUUID() // Temporary new account
 +			reply := new(string)
 +			utils.Logger.Info(fmt.Sprintf("Simulate call to %q for rating plan %q", attrs.Destination, attrs.RatingPlanId))
 +
@@ -60,6 +60,7 @@ index b2dbf092..4b009003 100644
 +				Subject: attrs.Subject,
 +				Direction: "*out",
 +				Category: "call",
++				Overwrite: true,
 +				RatingPlanActivations: []*utils.TPRatingActivation{
 +					&utils.TPRatingActivation{
 +						ActivationTime: "1970-01-01T00:00:00Z",
